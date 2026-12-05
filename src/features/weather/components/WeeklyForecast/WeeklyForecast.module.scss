@@ -1,0 +1,63 @@
+.weeklyForecast {
+  width: 100%;
+  min-width: 0;
+  color: #ffffff;
+}
+
+.title {
+  margin: 0 0 23px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15px;
+}
+
+.forecastList {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.forecastRow {
+  display: grid;
+  grid-template-columns: 41.7% 5.7% 32.9% 1fr;
+  align-items: center;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.day {
+  text-align: left;
+}
+
+.precipitation {
+  white-space: nowrap;
+}
+
+.temperature {
+  text-align: left;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .forecastRow {
+    grid-template-columns: 32% 7% 22% 1fr;
+  }
+
+  .temperature {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .forecastRow {
+    font-size: 16px;
+  }
+
+  .temperature {
+    font-size: 16px;
+  }
+}

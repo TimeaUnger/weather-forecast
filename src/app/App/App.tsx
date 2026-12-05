@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CitySearchModal } from "@/features/city-search/components/CitySearchModal/CitySearchModal";
 import { useSelectedCity } from "@/features/city-search/hooks/useSelectedCity";
 import { WeatherDashboard } from "@/features/weather/components/WeatherDashboard/WeatherDashboard";
+import { Footer } from "@/components/Footer/Footer";
 import styles from "./App.module.scss";
 
 export default function App() {
@@ -28,6 +29,7 @@ export default function App() {
           setIsSearchOpen(false);
         }}
       />
+      <Footer />
     </div>
   );
 }

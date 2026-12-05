@@ -12,10 +12,8 @@ import {
   InputAdornment,
 } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
-
 import { useCitySearch } from "../../hooks/useCitySearch";
 import type { City } from "../../types/city.types";
-
 import styles from "./CitySearchModal.module.scss";
 
 interface CitySearchModalProps {

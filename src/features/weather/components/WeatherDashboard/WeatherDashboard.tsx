@@ -1,6 +1,10 @@
+import { Button, CircularProgress } from "@mui/material";
+import { FiCloudOff } from "react-icons/fi";
 import type { City } from "@/features/city-search/types/city.types";
-
 import { useWeather } from "../../hooks/useWeather";
+import { CurrentWeather } from "../CurrentWeather/CurrentWeather";
+import { WeeklyForecast } from "../WeeklyForecast/WeeklyForecast";
+import { TemperatureChart } from "../TemperatureChart/TemperatureChart";
 
 import styles from "./WeatherDashboard.module.scss";
 
@@ -10,38 +14,59 @@ interface WeatherDashboardProps {
 }
 
 export function WeatherDashboard({ city, onCityClick }: WeatherDashboardProps) {
-  const { data, isPending, isError, refetch } = useWeather(city);
+  const { data, isPending, isError } = useWeather(city);
+
+  if (isPending) {
+    return (
+      <main className={styles.stateContainer}>
+        <div className={styles.stateContent} role="status">
+          <CircularProgress size={36} color="inherit" aria-hidden="true" />
+
+          <p>Időjárási adatok betöltése...</p>
+        </div>
+      </main>
+    );
+  }
+
+  if (isError && !data) {
+    return (
+      <main className={styles.stateContainer}>
+        <div className={styles.stateContent}>
+          <FiCloudOff className={styles.errorIcon} aria-hidden="true" />
+
+          <p role="alert">Nem sikerült betölteni az időjárási adatokat.</p>
+
+          <Button
+            variant="contained"
+            className={styles.errorButton}
+            disableElevation
+            onClick={onCityClick}
+          >
+            Másik város választása
+          </Button>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className={styles.dashboard}>
-      <button type="button" className={styles.cityButton} onClick={onCityClick}>
-        {city.name}
-      </button>
-
-      {isPending && <p role="status">Időjárási adatok betöltése...</p>}
-
-      {isError && (
-        <div role="alert">
-          <p>Nem sikerült betölteni az időjárási adatokat.</p>
-
-          <button type="button" onClick={() => refetch()}>
-            Próbáld újra
-          </button>
-        </div>
-      )}
-
       {data && (
-        <section className={styles.weather}>
-          <h1>{data.current.temperature_2m} °C</h1>
+        <>
+          <CurrentWeather cityName={city.name} weather={data.current} onCityClick={onCityClick} />
 
-          <p>Hőérzet: {data.current.apparent_temperature} °C</p>
+          <div className={styles.forecastContent}>
+            <WeeklyForecast weather={data.daily} />
 
-          <p>Páratartalom: {data.current.relative_humidity_2m}%</p>
+            <TemperatureChart weather={data.hourly} currentTime={data.current.time} />
+          </div>
 
-          <p>Szélsebesség: {data.current.wind_speed_10m} km/h</p>
-
-          <p>Időjárási kód: {data.current.weather_code}</p>
-        </section>
+          {isError && (
+            <p className={styles.refreshError} role="status">
+              Az időjárási adatok frissítése nem sikerült. A korábban betöltött adatok láthatók.
+            </p>
+          )}
+        </>
       )}
     </main>
   );

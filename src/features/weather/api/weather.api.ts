@@ -10,13 +10,19 @@ export async function getWeather(
   const params = new URLSearchParams({
     latitude: String(latitude),
     longitude: String(longitude),
-    current: [
-      "temperature_2m",
-      "relative_humidity_2m",
-      "apparent_temperature",
+
+    current: ["temperature_2m", "weather_code"].join(","),
+
+    daily: [
       "weather_code",
-      "wind_speed_10m",
+      "temperature_2m_min",
+      "temperature_2m_max",
+      "precipitation_probability_max",
     ].join(","),
+
+    hourly: "temperature_2m",
+
+    forecast_days: "7",
     timezone: "auto",
   });
 
