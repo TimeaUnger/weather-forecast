@@ -1,14 +1,15 @@
+@use "../../../../styles/variables";
+
 .weatherIcon {
   display: block;
   flex-shrink: 0;
   width: 22px;
   height: 24px;
-  color: #ffffff;
+  color: variables.$color-text-primary;
 }
 
-@media (max-width: 900px) {
+@media (max-width: variables.$breakpoint-mobile) {
   .weatherIcon {
     width: 18px;
-    height: 24px;
   }
 }

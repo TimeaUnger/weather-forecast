@@ -4,10 +4,8 @@
 
 $color-background-start: #7cb9e8;
 $color-background-end: #a3d4fa;
-
 $color-text-primary: #ffffff;
 $color-border: #ffffff;
-$color-chart-grid: rgba(255, 255, 255, 0.5);
 
 // ========================================
 // Background
@@ -25,12 +23,10 @@ $background-gradient: linear-gradient(
 
 $font-family: "Inter", sans-serif;
 $font-weight-regular: 400;
-
 $font-size-sm: 12px;
 $font-size-md: 16px;
 $font-size-lg: 20px;
 $font-size-temperature: 48px;
-
 $line-height-sm: 15px;
 $line-height-md: 19px;
 $line-height-lg: 24px;
@@ -50,6 +46,13 @@ $spacing-forecast-row: 30px;
 
 $chart-width: 578px;
 $chart-height: 338px;
+$chart-height-mobile: 176px;
 $chart-border-width: 2px;
 $chart-border-radius: 25px;
-$chart-grid-line-width: 1px;
+
+// ========================================
+// Breakpoints
+// ========================================
+
+$breakpoint-mobile: 900px;
+$breakpoint-small-mobile: 380px;

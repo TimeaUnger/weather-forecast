@@ -1,6 +1,9 @@
+import { useEffect, useState } from "react";
 import { Button, CircularProgress } from "@mui/material";
 import { FiCloudOff } from "react-icons/fi";
+
 import type { City } from "@/features/city-search/types/city.types";
+
 import { useWeather } from "../../hooks/useWeather";
 import { CurrentWeather } from "../CurrentWeather/CurrentWeather";
 import { WeeklyForecast } from "../WeeklyForecast/WeeklyForecast";
@@ -15,15 +18,29 @@ interface WeatherDashboardProps {
 
 export function WeatherDashboard({ city, onCityClick }: WeatherDashboardProps) {
   const { data, isPending, isError } = useWeather(city);
+  const [showSpinner, setShowSpinner] = useState(false);
+
+  useEffect(() => {
+    const timeout = setTimeout(
+      () => {
+        setShowSpinner(isPending);
+      },
+      isPending ? 300 : 0
+    );
+
+    return () => clearTimeout(timeout);
+  }, [isPending]);
 
   if (isPending) {
     return (
-      <main className={styles.stateContainer}>
-        <div className={styles.stateContent} role="status">
-          <CircularProgress size={36} color="inherit" aria-hidden="true" />
+      <main className={styles.stateContainer} aria-busy="true">
+        {showSpinner && (
+          <div className={styles.stateContent} role="status">
+            <CircularProgress size={36} color="inherit" aria-hidden="true" />
 
-          <p>Időjárási adatok betöltése...</p>
-        </div>
+            <p>Időjárási adatok betöltése...</p>
+          </div>
+        )}
       </main>
     );
   }

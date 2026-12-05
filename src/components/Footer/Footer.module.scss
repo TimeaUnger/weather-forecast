@@ -1,17 +1,18 @@
+@use "../../styles/variables";
+
 .footer {
   width: 100%;
   max-width: 862px;
-  box-sizing: border-box;
-  margin: 0 auto;
+  margin: auto auto 0;
   padding: 0 6px 38px;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 15px;
-  color: #ffffff;
+  font-size: variables.$font-size-sm;
+  font-weight: variables.$font-weight-regular;
+  line-height: variables.$line-height-sm;
+  color: variables.$color-text-primary;
   text-align: left;
 }
 
-@media (max-width: 900px) {
+@media (max-width: variables.$breakpoint-mobile) {
   .footer {
     padding: 0 24px 7px;
     text-align: center;

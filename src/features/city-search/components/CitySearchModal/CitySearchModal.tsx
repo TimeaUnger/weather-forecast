@@ -39,14 +39,8 @@ export function CitySearchModal({ open, canClose, onClose, onSelect }: CitySearc
 
   function handleClose() {
     if (canClose) {
-      setSearchTerm("");
       onClose();
     }
-  }
-
-  function handleSelect(city: City) {
-    setSearchTerm("");
-    onSelect(city);
   }
 
   return (
@@ -81,16 +75,18 @@ export function CitySearchModal({ open, canClose, onClose, onSelect }: CitySearc
             <p className={styles.message}>Adj meg legalább 3 karaktert.</p>
           ) : isSearching ? (
             <div className={styles.loading}>
-              <CircularProgress size={24} />
+              <CircularProgress size={24} aria-label="Városok keresése folyamatban" />
             </div>
           ) : isError ? (
             <Alert severity="error">A keresés sikertelen. Próbáld újra!</Alert>
           ) : isSuccess && cities.length === 0 ? (
-            <p className={styles.message}>Nincs találat.</p>
+            <p className={styles.message} role="status">
+              Nincs találat.
+            </p>
           ) : (
             <List disablePadding>
               {cities.map((city) => (
-                <ListItemButton key={city.id} divider onClick={() => handleSelect(city)}>
+                <ListItemButton key={city.id} divider onClick={() => onSelect(city)}>
                   <ListItemText
                     primary={city.name}
                     secondary={[city.admin1, city.country].filter(Boolean).join(", ")}

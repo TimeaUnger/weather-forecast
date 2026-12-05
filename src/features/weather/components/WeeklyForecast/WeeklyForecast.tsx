@@ -20,11 +20,14 @@ export function WeeklyForecast({ weather }: WeeklyForecastProps) {
             <WeatherIcon code={weather.weather_code[index]} />
 
             <span className={styles.precipitation}>
+              <span className={styles.visuallyHidden}>Csapadék valószínűsége: </span>
               {weather.precipitation_probability_max[index]}%
             </span>
 
             <span className={styles.temperature}>
+              <span className={styles.visuallyHidden}>Minimum: </span>
               {Math.round(weather.temperature_2m_min[index])} °C /{" "}
+              <span className={styles.visuallyHidden}>Maximum: </span>
               {Math.round(weather.temperature_2m_max[index])} °C
             </span>
           </li>

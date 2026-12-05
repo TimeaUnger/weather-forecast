@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from "react";
 import { useSelectedCity } from "@/features/city-search/hooks/useSelectedCity";
+import type { City } from "@/features/city-search/types/city.types";
 import { WeatherDashboard } from "@/features/weather/components/WeatherDashboard/WeatherDashboard";
 import { Footer } from "@/components/Footer/Footer";
 import styles from "./App.module.scss";
@@ -11,9 +12,15 @@ const CitySearchModal = lazy(() =>
 );
 
 export default function App() {
-  const { selectedCity, selectCity, storageError } = useSelectedCity();
+  const { selectedCity, selectCity } = useSelectedCity();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+
   const isModalOpen = !selectedCity || isSearchOpen;
+
+  function handleCitySelect(city: City) {
+    selectCity(city);
+    setIsSearchOpen(false);
+  }
 
   return (
     <div className={styles.app}>
@@ -21,19 +28,13 @@ export default function App() {
         <WeatherDashboard city={selectedCity} onCityClick={() => setIsSearchOpen(true)} />
       )}
 
-      {storageError && (
-        <p role="status">A kiválasztott várost nem sikerült elmenteni a böngészőben.</p>
-      )}
       {isModalOpen && (
         <Suspense fallback={null}>
           <CitySearchModal
             open={isModalOpen}
             canClose={!!selectedCity}
             onClose={() => setIsSearchOpen(false)}
-            onSelect={(city) => {
-              selectCity(city);
-              setIsSearchOpen(false);
-            }}
+            onSelect={handleCitySelect}
           />
         </Suspense>
       )}

@@ -9,16 +9,17 @@ export function useCitySearch(searchTerm: string) {
   const canSearch = normalizedSearchTerm.length >= 3;
   const isDebouncing = normalizedSearchTerm !== debouncedSearchTerm;
 
-  const query = useQuery({
+  const { data, isLoading, isError, isSuccess } = useQuery({
     queryKey: ["cities", debouncedSearchTerm],
     queryFn: ({ signal }) => searchCities(debouncedSearchTerm, signal),
     enabled: canSearch && !isDebouncing,
-    staleTime: 5 * 60 * 1000,
-    gcTime: 30 * 60 * 1000,
   });
 
   return {
-    ...query,
+    data,
+    isLoading,
+    isError,
+    isSuccess,
     canSearch,
     isDebouncing,
   };
