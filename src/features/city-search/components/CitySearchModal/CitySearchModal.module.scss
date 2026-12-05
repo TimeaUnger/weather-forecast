@@ -1,0 +1,80 @@
+.searchInput {
+  :global(.MuiOutlinedInput-root) {
+    height: 44px;
+    border-radius: 8px;
+    background-color: #f5f7fa;
+
+    :global(.MuiOutlinedInput-notchedOutline) {
+      border-color: #d5dfe8;
+    }
+
+    &:hover {
+      :global(.MuiOutlinedInput-notchedOutline) {
+        border-color: #9eb5c7;
+      }
+    }
+
+    &:global(.Mui-focused) {
+      :global(.MuiOutlinedInput-notchedOutline) {
+        border-color: #24658f;
+        border-width: 1px;
+      }
+    }
+  }
+
+  :global(.MuiInputAdornment-root) {
+    color: #718096;
+  }
+}
+
+.results {
+  margin-top: 16px;
+  height: 320px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #c5d3df transparent;
+
+  :global(.MuiListItemButton-root) {
+    border-radius: 0;
+    border-color: #e2e8f0;
+    padding: 8px 12px;
+    transition: background-color 150ms ease;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background-color: #edf4fa;
+    }
+  }
+
+  :global(.MuiListItemText-root) {
+    margin: 0;
+  }
+
+  :global(.MuiListItemText-primary) {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  :global(.MuiListItemText-secondary) {
+    font-size: 12px;
+    color: #64748b;
+  }
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.message {
+  margin: 0;
+  padding: 24px 0;
+  color: #666;
+  font-size: 14px;
+  text-align: center;
+}
