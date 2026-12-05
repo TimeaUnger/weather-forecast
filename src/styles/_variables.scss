@@ -1,0 +1,55 @@
+// ========================================
+// Colors
+// ========================================
+
+$color-background-start: #7cb9e8;
+$color-background-end: #a3d4fa;
+
+$color-text-primary: #ffffff;
+$color-border: #ffffff;
+$color-chart-grid: rgba(255, 255, 255, 0.5);
+
+// ========================================
+// Background
+// ========================================
+
+$background-gradient: linear-gradient(
+  180deg,
+  $color-background-start 0%,
+  $color-background-end 100%
+);
+
+// ========================================
+// Typography
+// ========================================
+
+$font-family: "Inter", sans-serif;
+$font-weight-regular: 400;
+
+$font-size-sm: 12px;
+$font-size-md: 16px;
+$font-size-lg: 20px;
+$font-size-temperature: 48px;
+
+$line-height-sm: 15px;
+$line-height-md: 19px;
+$line-height-lg: 24px;
+$line-height-temperature: 58px;
+
+// ========================================
+// Spacing
+// ========================================
+
+$spacing-current-weather: 3px;
+$spacing-forecast-title: 23px;
+$spacing-forecast-row: 30px;
+
+// ========================================
+// Chart
+// ========================================
+
+$chart-width: 578px;
+$chart-height: 338px;
+$chart-border-width: 2px;
+$chart-border-radius: 25px;
+$chart-grid-line-width: 1px;

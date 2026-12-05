@@ -1,0 +1,17 @@
+@use "./reset";
+@use "./variables";
+
+html,
+body,
+#root {
+  min-height: 100vh;
+}
+
+body {
+  background: variables.$background-gradient;
+  color: variables.$color-text-primary;
+  font-family: variables.$font-family;
+  font-weight: variables.$font-weight-regular;
+  font-size: variables.$font-size-md;
+  line-height: 1.2;
+}
