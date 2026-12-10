@@ -3,6 +3,10 @@
 A responsive weather forecast application built with React and TypeScript,
 based on the provided Figma design.
 
+## Live Demo
+
+[View the live application](https://timeaunger.github.io/weather-forecast/)
+
 ## Features
 
 - City search using the Open-Meteo Geocoding API
