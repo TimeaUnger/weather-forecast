@@ -1,73 +1,111 @@
-# React + TypeScript + Vite
+# Weather Forecast App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive weather forecast application built with React and TypeScript,
+based on the provided Figma design.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- City search using the Open-Meteo Geocoding API
+- Current temperature and weather conditions
+- Daily minimum and maximum temperatures
+- Precipitation probability
+- Five-day weather forecast
+- Temperature chart
+- Selected city persistence using localStorage
+- Loading, error and empty states
+- Responsive desktop and mobile layouts
+- Keyboard-accessible city search
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- TypeScript
+- Vite
+- TanStack React Query
+- Axios
+- Material UI
+- SCSS Modules
+- Chart.js
+- Lucide React
+- Vitest
+- React Testing Library
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Installation
 
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
+Clone the repository and install the dependencies:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Development
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+Start the development server:
 
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```bash
+npm run dev
 ```
+
+### Production Build
+
+```bash
+npm run build
+```
+
+### Preview Production Build
+
+```bash
+npm run preview
+```
+
+## Testing
+
+Run the tests:
+
+```bash
+npm run test -- --run
+```
+
+## Linting
+
+```bash
+npm run lint
+```
+
+## Architecture
+
+The application follows a feature-based folder structure with a clear
+separation of UI components, API services, custom hooks and TypeScript types.
+
+TanStack React Query is used for server state management, data fetching
+and caching.
+
+## Performance
+
+- Debounced city search
+- Query caching
+- Lazy loading of the city search modal
+- Conditional API requests
+
+## UX Improvement Suggestion
+
+The current implementation follows the provided Figma design.
+
+As a possible future enhancement, I would suggest a slightly larger font
+size for the city name and a small search icon or a dedicated city
+selection button. These adjustments could improve readability and make
+the city selection functionality more intuitive and easier to discover.
+
+The original design has been preserved to remain consistent with the
+provided Figma specifications.
+
+## API
+
+Weather and location data are provided by Open-Meteo.
+
+- [Weather Forecast API](https://open-meteo.com/en/docs)
+- [Geocoding API](https://open-meteo.com/en/docs/geocoding-api)
+
+No API key is required.
